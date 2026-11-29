@@ -1,29 +1,28 @@
 import { Link } from 'react-router'
 import { useCart } from '../hooks/useCart.jsx'
+
 function OrdersPage() {
-const { orders } = useCart()
+const { orders, loading, error } = useMyOrders()
 if (orders.length === 0) {
-return <p className=
-"muted">No orders yet. <Link to=
-"/">Browse vendors</Link></p>
+return <p className= "muted">No orders yet. <Link to= "/">Browse vendors</Link></p>
 }
+
 return (
 <section>
 <h2 className=
 "section-title">My orders</h2>
-<ul className=
-"order-list">
-{orders.map((order) => (
-<li key={order.id} className=
-"card">
-<p className=
-"cart-name">Pickup {order.pickupTime} · Mahallah {order.mahallah}</p>
-<p className=
-"muted">{order.lines.map((l) => `${l.qty}× ${l.item.name}`).join(', ')}</p>
-<p className=
-"price">RM {order.total.toFixed(2)}</p>
-</li>
-))}
+<ul className="order-list">
+ {orders.map((order) => (
+ <li key={order.id} className="card">
+ <p className="cart-name">{order.vendorName} · pickup {order.pickupTime}</p>
+ <p className="muted">{order.items.map((i) => `${i.qty}× ${i.name}`).join(',')}</p>
+ <p className="muted">Placed {order.createdAt ?
+order.createdAt.toDate().toLocaleString('en-MY') : 'just now'}</p>
+ <p className="price">RM {order.total.toFixed(2)}</p>
+ <OrderStatus status={order.status} />
+ {order.status === 'Received' && <OrderActions order={order} />}
+ </li>
+ ))}
 </ul>
 </section>
 )
