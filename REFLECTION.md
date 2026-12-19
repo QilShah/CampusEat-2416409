@@ -34,3 +34,18 @@ match /menu/{itemId} {
   allow read: if true;
   allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
 }
+```
+# Week 8 reflection
+
+1. List your tests (at least 3). For each: what it checks, and what bug it would catch.
+- validation.test.js: checks valid and invalid checkout inputs (like pickup time outside 07:00-22:00) to catch bad orders.
+- MenuItemCard.test.jsx: checks the name, price, "Add to cart" click, and disabled sold-out button to catch display or cart bugs.
+- ProtectedRoute.test.jsx: checks that guests get sent to /login while signed-in users see /orders to catch route protection bugs.
+
+2. Your deployment: the steps you ran, your live URL, and one problem you hit (e.g. 404 on refresh) with its fix.
+- Ran firebase login, firebase init hosting, updated firebase.json and package.json, then ran npm run deploy.
+- Live URL: https://<your-project>.web.app
+- Problem & fix: Build failed because of an unused SeedPage.jsx import in App.jsx missing seedDemoData. Removed it and the deploy worked.
+
+3. One decision from Weeks 5-8 you would make differently now, and why.
+- I would delete temporary dev files like SeedPage.jsx right after using them and run npm run build earlier so unused code doesn't break deployment.

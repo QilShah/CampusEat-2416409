@@ -4,10 +4,11 @@ import { useLocalStorage } from '../hooks/useLocalStorage.js'
 import VendorCard from '../components/VendorCard.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 
+
 function HomePage() {
   const { vendors, loading, error, reload } = useVendors()
   const [recent] = useLocalStorage('campuseats-recent', [])
-
+  
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={reload} />
 

@@ -28,6 +28,7 @@ export async function placeOrders(user, cart, details) {
     pickupTime: details.pickupTime,
     vendorId,
     vendorName: lines[0].item.vendorName,
+    vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
     items: lines.map(({ item, qty }) => ({ itemId: item.id, name: item.name, price:
     item.price, qty })),
     total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
